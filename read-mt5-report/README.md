@@ -4,6 +4,8 @@ Recalculates a MetaTrader 5 Strategy Tester report from its own list of deals an
 
 One Python file. Python 3.9 or newer, no packages. It reads the report on your computer and sends nothing anywhere.
 
+What the numbers mean, line by line: [How to read an MT5 Strategy Tester report](https://autotradekit.com/guides/mt5-strategy-tester-report/).
+
 ## Use it
 
 1. In MetaTrader 5 in English, open the **Backtest** tab of the Strategy Tester, right-click the results and choose **Report**, then **HTML**.
