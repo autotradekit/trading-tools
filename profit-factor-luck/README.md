@@ -61,6 +61,8 @@ In the first tables, the columns are profit factors of 1.2, 1.5 and 2.0 or more.
 
 ## The model
 
+Unless a heading in the output says otherwise:
+
 - Trades are independent, every loss is 1R and the average win is 1.5R. The win rate makes the true profit factor exactly 1.
 - **Equal wins:** every win is 1.5R. **Uneven wins:** win sizes follow an exponential distribution with the same average.
 - A sample without a losing trade counts as reaching every level.
