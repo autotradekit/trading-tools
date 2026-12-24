@@ -7,6 +7,7 @@ Free scripts and formulas for checking automated trading strategies. Each tool h
 | [read-mt5-report](read-mt5-report/) | Recalculates a MetaTrader 5 Strategy Tester report from its deals and shows the result without the best trades |
 | [random-backtest](random-backtest/) | Shows how much false profit common backtest errors create on random prices |
 | [profit-factor-luck](profit-factor-luck/) | Calculates how often a break-even strategy shows a good profit factor by luck |
+| [histdata-clock](histdata-clock/) | Shows what the clock of a HistData file really says and finds repeated or missing hours |
 | [calculator-formulas](calculator-formulas/) | Formulas of ten calculators in TypeScript: lot and position size, liquidation, Kelly, grid and DCA bots, prop firm limits |
 
 The scripts need only Python 3.9 or newer, the formulas only Node.js 22.18, 24 or newer. They install nothing, run on your computer and send nothing anywhere.
