@@ -54,6 +54,12 @@ export function maxProfitableGrids(lower: number, upper: number, feeRate: number
   return Math.max(0, Math.ceil(bound - 1e-9) - 1);
 }
 
+/** What an exchange's minimum order, in quote currency, allows. The smallest order of a grid is its share of the
+ * investment: a buy costs exactly that, and the coins are always sold higher. */
+export function gridMinimum(investment: number, grids: number, minOrder: number) {
+  return { maxGrids: Math.floor(investment / minOrder + 1e-9), investment: grids * minOrder, tooSmall: investment / grids < minOrder * (1 - 1e-12) };
+}
+
 /** A price typed as 0.15 meets a level computed as 0.15000000000000002. */
 const above = (a: number, b: number) => a > b * (1 + 1e-12);
 
@@ -121,8 +127,10 @@ export interface DcaStep {
   bounceNeededPct: number; netProfitAtTp: number;
   /** Sell price that returns everything spent, fees on every buy and on the sale included. */
   breakEvenPrice: number;
-  /** Rise from this fill to the break-even price, %. */
+  /** Move from this fill to the break-even price, %: up for a long bot, down for a short one. */
   bounceToBreakEvenPct: number;
+  /** The same profit in coins: what the money buys at the take-profit price, fees included. */
+  netCoinsAtTp: number;
 }
 export interface DcaResult {
   /** Planned budget and deviation of every order, including orders that cannot exist. */
@@ -131,33 +139,43 @@ export interface DcaResult {
   placeable: DcaStep[];
 }
 
-/** Long DCA bot with safety orders (3Commas-style conventions). Sizes in quote currency.
+export type DcaSide = 'long' | 'short';
+export type DcaSize = 'quote' | 'coins';
+
+/** DCA bot with safety orders (3Commas-style conventions). Sizes in quote currency, or in coins.
+ * A short bot sells first, places its safety orders above the start price and buys back below the average.
+ * Its totalQuote is the money received before fees and totalBase the coins sold, which a spot account must hold.
  * SO k deviation = dev·(1 + ss + … + ss^(k−1)) from the start price; SO k size = SO·vs^(k−1).
  * TP is measured from the average entry; fees are reported in netProfitAtTp. */
 export function dcaBot(
   startPrice: number, baseOrder: number, safetyOrder: number, maxSo: number,
   deviationPct: number, stepScale: number, volumeScale: number, tpPct: number, feeRate = 0,
+  side: DcaSide = 'long', sizeIn: DcaSize = 'quote',
 ): DcaResult {
-  const fills = [{ n: 0, devPct: 0, price: startPrice, quote: baseOrder }];
+  const dir = side === 'short' ? -1 : 1;
+  const money = (size: number, price: number) => (sizeIn === 'coins' ? size * price : size);
+  const fills = [{ n: 0, devPct: 0, price: startPrice, quote: money(baseOrder, startPrice) }];
   for (let k = 1; k <= maxSo; k++) {
     let s = 0;
     for (let j = 0; j < k; j++) s += stepScale ** j;
     const devPct = deviationPct * s;
-    fills.push({ n: k, devPct, price: startPrice * (1 - devPct / 100), quote: safetyOrder * volumeScale ** (k - 1) });
+    const price = startPrice * (1 - (dir * devPct) / 100);
+    fills.push({ n: k, devPct, price, quote: money(safetyOrder * volumeScale ** (k - 1), price) });
   }
   let q = 0, b = 0;
   const steps: DcaStep[] = fills.map((f) => {
     q += f.quote; b += f.quote / f.price;
-    const avgPrice = q / b, tpPrice = avgPrice * (1 + tpPct / 100);
-    const breakEvenPrice = (avgPrice * (1 + feeRate)) / (1 - feeRate);
+    const avgPrice = q / b, tpPrice = avgPrice * (1 + (dir * tpPct) / 100);
+    const breakEvenPrice = (avgPrice * (1 + dir * feeRate)) / (1 - dir * feeRate);
+    const netProfitAtTp = dir * (b * tpPrice - q) - feeRate * (q + b * tpPrice);
     return {
       ...f, totalQuote: q, totalBase: b, avgPrice, tpPrice, breakEvenPrice,
-      bounceToBreakEvenPct: (breakEvenPrice / f.price - 1) * 100,
-      bounceNeededPct: (tpPrice / f.price - 1) * 100,
-      netProfitAtTp: b * tpPrice - q - feeRate * (q + b * tpPrice),
+      bounceToBreakEvenPct: dir * (breakEvenPrice / f.price - 1) * 100,
+      bounceNeededPct: dir * (tpPrice / f.price - 1) * 100,
+      netProfitAtTp, netCoinsAtTp: netProfitAtTp / (tpPrice * (1 + feeRate)),
     };
   });
-  const firstImpossible = steps.findIndex((s) => s.devPct >= 100 - 1e-9);
+  const firstImpossible = side === 'short' ? -1 : steps.findIndex((s) => s.devPct >= 100 - 1e-9);
   return {
     maxCapital: q, maxCoveragePct: fills[fills.length - 1].devPct, steps,
     placeable: firstImpossible < 0 ? steps : steps.slice(0, firstImpossible),
@@ -171,20 +189,23 @@ export interface DcaStop {
   price: number;
   /** Money lost, with the fee on every buy and on the sale. */
   loss: number; lossPct: number;
+  /** Short: coins missing after the money received buys back at the stop. */
+  lossCoins: number;
   /** Take profits with only the base order filled that pay for one stop. Null when such a win earns nothing. */
   baseWins: number | null;
 }
 
-/** Where a falling price meets the stop. It moves down with the average entry after every fill, or stays at one
- * distance from the start price. A stop above the next order fires first, so that order never fills. */
-export function dcaStop(steps: DcaStep[], stopPct: number, basis: StopBasis, feeRate = 0): DcaStop | null {
-  if (!(stopPct > 0) || stopPct >= 100) return null;
-  const at = (s: DcaStep) => (basis === 'average' ? s.avgPrice : steps[0].price) * (1 - stopPct / 100);
-  const step = steps.find((s, i) => i === steps.length - 1 || above(at(s), steps[i + 1].price))!;
+/** Where the price meets the stop: below a long bot, above a short one. It moves with the average entry after every fill, or stays at one
+ * distance from the start price. A stop before the next order fires first, so that order never fills. */
+export function dcaStop(steps: DcaStep[], stopPct: number, basis: StopBasis, feeRate = 0, side: DcaSide = 'long'): DcaStop | null {
+  const dir = side === 'short' ? -1 : 1;
+  if (!(stopPct > 0) || (dir > 0 && stopPct >= 100)) return null;
+  const at = (s: DcaStep) => (basis === 'average' ? s.avgPrice : steps[0].price) * (1 - (dir * stopPct) / 100);
+  const step = steps.find((s, i) => i === steps.length - 1 || (dir > 0 ? above(at(s), steps[i + 1].price) : above(steps[i + 1].price, at(s))))!;
   const price = at(step);
-  const loss = step.totalQuote * (1 + feeRate) - step.totalBase * price * (1 - feeRate);
+  const loss = dir * (step.totalQuote - step.totalBase * price) + feeRate * (step.totalQuote + step.totalBase * price);
   const win = steps[0].netProfitAtTp;
   // A zero target without fees leaves float noise, not a profit.
   const baseWins = win > steps[0].quote * 1e-9 ? Math.ceil(loss / win - 1e-9) : null;
-  return { step, price, loss, lossPct: (loss / step.totalQuote) * 100, baseWins };
+  return { step, price, loss, lossPct: (loss / step.totalQuote) * 100, lossCoins: loss / (price * (1 + feeRate)), baseWins };
 }

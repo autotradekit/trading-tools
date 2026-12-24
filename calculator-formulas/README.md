@@ -8,7 +8,7 @@ The formulas behind ten calculators on [autotradekit.com](https://autotradekit.c
 | `gold.ts` | Gold lots from a stop in dollars, the balance a minimum lot needs | [Gold lot size](https://autotradekit.com/tools/gold-lot-size-calculator/) |
 | `risk.ts` | Position size with fees and slippage, isolated liquidation price, highest leverage for a stop, Kelly fraction | [Position size](https://autotradekit.com/tools/position-size-calculator/), [Kelly criterion](https://autotradekit.com/tools/kelly-criterion-calculator/) |
 | `kelly.ts` | Range of the Kelly fraction for a limited number of trades, drawdown odds | [Kelly criterion](https://autotradekit.com/tools/kelly-criterion-calculator/) |
-| `bots.ts` | Grid bot profit and loss outside the range, DCA bot averages, break-even and stop | [Grid bot](https://autotradekit.com/tools/grid-bot-calculator/), [DCA bot](https://autotradekit.com/tools/dca-bot-calculator/) |
+| `bots.ts` | Grid bot profit, minimum investment and loss outside the range, DCA bot (long and short) averages, break-even and stop | [Grid bot](https://autotradekit.com/tools/grid-bot-calculator/), [DCA bot](https://autotradekit.com/tools/dca-bot-calculator/) |
 | `prop.ts` | Loss limits of a prop firm account, simulation of a challenge | [Prop firm drawdown](https://autotradekit.com/tools/prop-firm-drawdown-calculator/), [pass probability](https://autotradekit.com/tools/prop-challenge-pass-probability/) |
 
 ## Run it

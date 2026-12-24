@@ -161,6 +161,18 @@ test('DCA bot: published Bitsgap example (read 2026-12-22) and the break-even pr
   near(dcaStop(dcaBot(100, 100, 100, 4, 2, 1, 1, 1.5).steps, 15, 'start')!.loss, 56.9, 0.05);
 });
 
+test('short DCA bot: published Bitsgap example (read 2026-12-24) and the stop above the average', () => {
+  const { steps } = dcaBot(100, 1, 1, 4, 2, 1, 1, 1.5, 0, 'short', 'coins'), last = steps[4];
+  near(last.price, 108, 1e-9);
+  near(last.avgPrice, 104, 1e-9);
+  near(last.tpPrice, 102.44, 1e-9);
+  near(last.totalBase + last.netCoinsAtTp, 5.0761, 0.00005);
+  const stop = dcaStop(steps, 10, 'average', 0, 'short')!;
+  near(stop.price, 114.4, 1e-9);
+  near(stop.loss, 5 * 114.4 - 520, 1e-9);
+  near(stop.lossCoins, 5 - 520 / 114.4, 1e-9);
+});
+
 test('DCA stop: the same order and price as a price that falls in small steps', () => {
   const random = mulberry32(4), STEPS = 20_000;
   for (let k = 0; k < 60; k++) {
