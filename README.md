@@ -1,14 +1,15 @@
 # AutoTradeKit trading tools
 
-Free scripts for checking automated trading strategies. Each tool has its own folder with documentation, and every published output is covered by a test.
+Free scripts and formulas for checking automated trading strategies. Each tool has its own folder with documentation, and every published output is covered by a test.
 
 | Tool | What it does |
 |---|---|
 | [read-mt5-report](read-mt5-report/) | Recalculates a MetaTrader 5 Strategy Tester report from its deals and shows the result without the best trades |
 | [random-backtest](random-backtest/) | Shows how much false profit common backtest errors create on random prices |
 | [profit-factor-luck](profit-factor-luck/) | Calculates how often a break-even strategy shows a good profit factor by luck |
+| [calculator-formulas](calculator-formulas/) | Formulas of ten calculators in TypeScript: lot and position size, liquidation, Kelly, grid and DCA bots, prop firm limits |
 
-All tools need only Python 3.9 or newer. They install nothing, run on your computer and send nothing anywhere.
+The scripts need only Python 3.9 or newer, the formulas only Node.js 22.18, 24 or newer. They install nothing, run on your computer and send nothing anywhere.
 
 ## Download
 
@@ -22,6 +23,7 @@ git clone https://github.com/autotradekit/trading-tools.git
 
 ```
 python3 -m unittest discover tests
+cd calculator-formulas && node --test
 ```
 
 ## Calculators and guides

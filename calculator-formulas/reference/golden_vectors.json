@@ -1,0 +1,551 @@
+{
+ "pip_value": [
+  {
+   "case": "EURUSD 1 lot, USD acct",
+   "in": [
+    1,
+    0.0001,
+    100000,
+    1
+   ],
+   "out": 10.0
+  },
+  {
+   "case": "USDJPY 1 lot @150, USD acct",
+   "in": [
+    1,
+    0.01,
+    100000,
+    0.006666666666666667
+   ],
+   "out": 6.666666666666667
+  },
+  {
+   "case": "EURGBP 0.5 lot, GBPUSD 1.27, USD acct",
+   "in": [
+    0.5,
+    0.0001,
+    100000,
+    1.27
+   ],
+   "out": 6.35
+  },
+  {
+   "case": "XAUUSD 1 lot, pip=0.01, 100 oz",
+   "in": [
+    1,
+    0.01,
+    100,
+    1
+   ],
+   "out": 1.0
+  }
+ ],
+ "lot_size": [
+  {
+   "case": "10k, 1%, SL 25 pips EURUSD",
+   "in": [
+    10000,
+    1,
+    25,
+    10
+   ],
+   "out": {
+    "risk_amount": 100.0,
+    "raw_lots": 0.4,
+    "lots": 0.4,
+    "actual_risk": 100.0,
+    "actual_risk_pct": 1.0,
+    "below_min_lot": false
+   }
+  },
+  {
+   "case": "10k, 1%, SL 30 pips (rounds down)",
+   "in": [
+    10000,
+    1,
+    30,
+    10
+   ],
+   "out": {
+    "risk_amount": 100.0,
+    "raw_lots": 0.3333333333333333,
+    "lots": 0.33,
+    "actual_risk": 99.0,
+    "actual_risk_pct": 0.9900000000000001,
+    "below_min_lot": false
+   }
+  },
+  {
+   "case": "200, 1%, SL 50 pips (below min lot)",
+   "in": [
+    200,
+    1,
+    50,
+    10
+   ],
+   "out": {
+    "risk_amount": 2.0,
+    "raw_lots": 0.004,
+    "lots": 0.0,
+    "actual_risk": 0.0,
+    "actual_risk_pct": 0.0,
+    "below_min_lot": true
+   }
+  },
+  {
+   "case": "USDJPY @150, 5k, 2%, SL 40",
+   "in": [
+    5000,
+    2,
+    40,
+    6.666666666666667
+   ],
+   "out": {
+    "risk_amount": 100.0,
+    "raw_lots": 0.375,
+    "lots": 0.37,
+    "actual_risk": 98.66666666666667,
+    "actual_risk_pct": 1.9733333333333336,
+    "below_min_lot": false
+   }
+  }
+ ],
+ "position_size": [
+  {
+   "case": "BTC long no fees",
+   "in": [
+    5000,
+    1,
+    60000,
+    58800,
+    0,
+    10
+   ],
+   "out": {
+    "side": "long",
+    "risk_amount": 50.0,
+    "loss_per_unit": 1200,
+    "units": 0.041666666666666664,
+    "notional": 2500.0,
+    "margin": 250.0,
+    "notional_to_balance": 0.5
+   }
+  },
+  {
+   "case": "BTC long taker 0.055%",
+   "in": [
+    5000,
+    1,
+    60000,
+    58800,
+    0.00055,
+    10
+   ],
+   "out": {
+    "side": "long",
+    "risk_amount": 50.0,
+    "loss_per_unit": 1265.34,
+    "units": 0.03951507104809775,
+    "notional": 2370.9042628858647,
+    "margin": 237.09042628858646,
+    "notional_to_balance": 0.47418085257717296
+   }
+  },
+  {
+   "case": "ETH short",
+   "in": [
+    2000,
+    2,
+    3000,
+    3090,
+    0.0005,
+    5
+   ],
+   "out": {
+    "side": "short",
+    "risk_amount": 40.0,
+    "loss_per_unit": 93.045,
+    "units": 0.42989951098930623,
+    "notional": 1289.6985329679187,
+    "margin": 257.93970659358376,
+    "notional_to_balance": 0.6448492664839593
+   }
+  }
+ ],
+ "kelly": [
+  {
+   "case": "W 55%, R 1.5, full",
+   "in": [
+    0.55,
+    1.5,
+    1
+   ],
+   "out": {
+    "full_kelly": 0.25000000000000006,
+    "applied": 0.25000000000000006,
+    "edge_positive": true
+   }
+  },
+  {
+   "case": "W 40%, R 2, half",
+   "in": [
+    0.4,
+    2,
+    0.5
+   ],
+   "out": {
+    "full_kelly": 0.10000000000000003,
+    "applied": 0.05000000000000002,
+    "edge_positive": true
+   }
+  },
+  {
+   "case": "negative edge",
+   "in": [
+    0.3,
+    1.5,
+    1
+   ],
+   "out": {
+    "full_kelly": -0.16666666666666663,
+    "applied": 0.0,
+    "edge_positive": false
+   }
+  }
+ ],
+ "grid_bot": [
+  {
+   "case": "BTC 50-70k, 20 grids, 10k, 0.1%, arithmetic",
+   "in": [
+    50000,
+    70000,
+    20,
+    10000,
+    0.001,
+    "arithmetic"
+   ],
+   "out": {
+    "levels": [
+     50000.0,
+     51000.0,
+     52000.0,
+     53000.0,
+     54000.0,
+     55000.0,
+     56000.0,
+     57000.0,
+     58000.0,
+     59000.0,
+     60000.0,
+     61000.0,
+     62000.0,
+     63000.0,
+     64000.0,
+     65000.0,
+     66000.0,
+     67000.0,
+     68000.0,
+     69000.0,
+     70000.0
+    ],
+    "per_grid_quote": 500.0,
+    "min_net_pct": 1.2478260869565219,
+    "max_net_pct": 1.798,
+    "all_grids_profitable": true,
+    "breakeven_spacing_pct": 0.20020020020020018
+   }
+  },
+  {
+   "case": "same, geometric",
+   "in": [
+    50000,
+    70000,
+    20,
+    10000,
+    0.001,
+    "geometric"
+   ],
+   "out": {
+    "levels": [
+     50000.0,
+     50848.29628732363,
+     51710.98470646901,
+     52588.30943327595,
+     53480.51878625344,
+     54387.865296863856,
+     55310.60578099961,
+     56249.00141167247,
+     57203.31779293615,
+     58173.82503506299,
+     59160.79783099616,
+     60164.515534098915,
+     61185.262237222945,
+     62223.32685311813,
+     63279.00319620664,
+     64352.59006574428,
+     65444.3913303929,
+     66554.71601422744,
+     67683.87838420241,
+     68832.19803910208,
+     69999.99999999999
+    ],
+    "per_grid_quote": 500.0,
+    "min_net_pct": 1.4948959820726047,
+    "max_net_pct": 1.4948959820726468,
+    "all_grids_profitable": true,
+    "breakeven_spacing_pct": 0.20020020020020018
+   }
+  },
+  {
+   "case": "too many grids: 1000 grids 0.1% fee",
+   "in": [
+    50000,
+    70000,
+    1000,
+    10000,
+    0.001,
+    "arithmetic"
+   ],
+   "out": {
+    "per_grid_quote": 10.0,
+    "min_net_pct": -0.17144898542440695,
+    "max_net_pct": -0.16004000000000002,
+    "all_grids_profitable": false,
+    "breakeven_spacing_pct": 0.20020020020020018
+   }
+  }
+ ],
+ "dca_bot": [
+  {
+   "case": "P0 100, BO 10, SO 20, 5 SO, dev 1%, ss 1.5, vs 1.5, TP 1.5%, fee 0.1%",
+   "in": [
+    100,
+    10,
+    20,
+    5,
+    1,
+    1.5,
+    1.5,
+    1.5,
+    0.001
+   ],
+   "out": {
+    "max_capital": 273.75,
+    "max_coverage_pct": 13.1875,
+    "steps": [
+     {
+      "n": 0,
+      "dev_pct": 0.0,
+      "price": 100,
+      "quote": 10,
+      "total_quote": 10.0,
+      "total_base": 0.1,
+      "avg_price": 100.0,
+      "tp_price": 101.49999999999999,
+      "bounce_needed_pct": 1.4999999999999902,
+      "net_profit_at_tp": 0.12984999999999858
+     },
+     {
+      "n": 1,
+      "dev_pct": 1.0,
+      "price": 99.0,
+      "quote": 20.0,
+      "total_quote": 30.0,
+      "total_base": 0.302020202020202,
+      "avg_price": 99.33110367892976,
+      "tp_price": 100.8210702341137,
+      "bounce_needed_pct": 1.8394648829431315,
+      "net_profit_at_tp": 0.3895499999999993
+     },
+     {
+      "n": 2,
+      "dev_pct": 2.5,
+      "price": 97.5,
+      "quote": 30.0,
+      "total_quote": 60.0,
+      "total_base": 0.6097125097125098,
+      "avg_price": 98.40703453549126,
+      "tp_price": 99.88314005352362,
+      "bounce_needed_pct": 2.4442462087421735,
+      "net_profit_at_tp": 0.7790999999999915
+     },
+     {
+      "n": 3,
+      "dev_pct": 4.75,
+      "price": 95.25,
+      "quote": 45.0,
+      "total_quote": 105.0,
+      "total_base": 1.0821534545943996,
+      "avg_price": 97.02875276534131,
+      "tp_price": 98.48418405682142,
+      "bounce_needed_pct": 3.3954688260592336,
+      "net_profit_at_tp": 1.3634249999999886
+     },
+     {
+      "n": 4,
+      "dev_pct": 8.125,
+      "price": 91.875,
+      "quote": 67.5,
+      "total_quote": 172.5,
+      "total_base": 1.8168473321454202,
+      "avg_price": 94.9446862969514,
+      "tp_price": 96.36885659140566,
+      "bounce_needed_pct": 4.891272480441544,
+      "net_profit_at_tp": 2.239912499999949
+     },
+     {
+      "n": 5,
+      "dev_pct": 13.1875,
+      "price": 86.8125,
+      "quote": 101.25,
+      "total_quote": 273.75,
+      "total_base": 2.9831540276097828,
+      "avg_price": 91.76529185767151,
+      "tp_price": 93.14177123553658,
+      "bounce_needed_pct": 7.290737204361797,
+      "net_profit_at_tp": 3.5546437499999888
+     }
+    ]
+   }
+  }
+ ],
+ "prop_drawdown": [
+  {
+   "case": "100k static 10%, daily 5% of initial, balance 98k, day start 99k, risk 500",
+   "in": [
+    100000,
+    10,
+    "static",
+    100000,
+    98000,
+    99000,
+    5,
+    "initial",
+    true,
+    500
+   ],
+   "out": {
+    "overall_floor": 90000.0,
+    "daily_floor": 94000.0,
+    "floor": 94000.0,
+    "binding": "daily",
+    "room": 4000.0,
+    "losing_trades_left": 8
+   }
+  },
+  {
+   "case": "50k trailing 2500 (5%), peak 51.2k, no daily, balance 50.4k",
+   "in": [
+    50000,
+    5,
+    "trailing",
+    51200,
+    50400,
+    50400,
+    0,
+    "initial",
+    true,
+    250
+   ],
+   "out": {
+    "overall_floor": 48700.0,
+    "daily_floor": null,
+    "floor": 48700.0,
+    "binding": "overall",
+    "room": 1700.0,
+    "losing_trades_left": 6
+   }
+  },
+  {
+   "case": "50k trailing 5% locked at initial, peak 53k",
+   "in": [
+    50000,
+    5,
+    "trailing",
+    53000,
+    52000,
+    52500,
+    0,
+    "initial",
+    true,
+    250
+   ],
+   "out": {
+    "overall_floor": 50000,
+    "daily_floor": null,
+    "floor": 50000,
+    "binding": "overall",
+    "room": 2000,
+    "losing_trades_left": 8
+   }
+  },
+  {
+   "case": "100k static 10%, daily 5% of day start, day start 104k",
+   "in": [
+    100000,
+    10,
+    "static",
+    104000,
+    103000,
+    104000,
+    5,
+    "day_start",
+    true,
+    1000
+   ],
+   "out": {
+    "overall_floor": 90000.0,
+    "daily_floor": 98800.0,
+    "floor": 98800.0,
+    "binding": "daily",
+    "room": 4200.0,
+    "losing_trades_left": 4
+   }
+  }
+ ],
+ "ruin_pass_prob": [
+  {
+   "case": "fair coin 10 up / 10 down",
+   "in": [
+    0.5,
+    10,
+    10
+   ],
+   "out": 0.5
+  },
+  {
+   "case": "p 0.55, 10 up / 10 down",
+   "in": [
+    0.55,
+    10,
+    10
+   ],
+   "out": 0.8814994686598715
+  },
+  {
+   "case": "p 0.45, 8 up / 5 down",
+   "in": [
+    0.45,
+    8,
+    5
+   ],
+   "out": 0.13729629266564786
+  }
+ ],
+ "swap": [
+  {
+   "case": "EURUSD 1 lot long, swap -7.5 pts, point 0.00001, 3 nights incl. Wed",
+   "in": [
+    1,
+    -7.5,
+    1e-05,
+    100000,
+    1,
+    3,
+    1
+   ],
+   "out": -37.5
+  }
+ ]
+}
