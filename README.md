@@ -8,9 +8,10 @@ Free scripts and formulas for checking automated trading strategies. Each tool h
 | [random-backtest](random-backtest/) | Shows how much false profit common backtest errors create on random prices |
 | [profit-factor-luck](profit-factor-luck/) | Calculates how often a break-even strategy shows a good profit factor by luck |
 | [histdata-clock](histdata-clock/) | Shows what the clock of a HistData file really says and finds repeated or missing hours |
+| [simple-ea](simple-ea/) | A short MetaTrader 5 Expert Advisor for learning: signal, stop and lot size, with two test reports that lost money |
 | [calculator-formulas](calculator-formulas/) | Formulas of ten calculators in TypeScript: lot and position size, liquidation, Kelly, grid and DCA bots, prop firm limits |
 
-The scripts need only Python 3.9 or newer, the formulas only Node.js 22.18, 24 or newer. They install nothing, run on your computer and send nothing anywhere.
+The scripts need only Python 3.9 or newer, the formulas only Node.js 22.18, 24 or newer, the Expert Advisor MetaTrader 5. They install nothing, run on your computer and send nothing anywhere.
 
 ## Download
 
