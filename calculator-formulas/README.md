@@ -5,7 +5,7 @@ The formulas behind ten calculators on [autotradekit.com](https://autotradekit.c
 | Module | Formulas | Calculators |
 |---|---|---|
 | `forex.ts` | Pip value, lot size rounded down, swap cost | [Pip](https://autotradekit.com/tools/pip-calculator/), [lot size](https://autotradekit.com/tools/lot-size-calculator/), [swap](https://autotradekit.com/tools/swap-calculator/) |
-| `gold.ts` | Gold lots from a stop in dollars, the balance a minimum lot needs | [Gold lot size](https://autotradekit.com/tools/gold-lot-size-calculator/) |
+| `gold.ts` | Gold pip value, profit and pips between two prices, lots from a stop in dollars, the balance a minimum lot needs | [Gold pips and lot size](https://autotradekit.com/tools/gold-lot-size-calculator/) |
 | `risk.ts` | Position size with fees and slippage, isolated liquidation price, highest leverage for a stop, Kelly fraction | [Position size](https://autotradekit.com/tools/position-size-calculator/), [Kelly criterion](https://autotradekit.com/tools/kelly-criterion-calculator/) |
 | `kelly.ts` | Range of the Kelly fraction for a limited number of trades, drawdown odds | [Kelly criterion](https://autotradekit.com/tools/kelly-criterion-calculator/) |
 | `bots.ts` | Grid bot profit, minimum investment and loss outside the range, DCA bot (long and short) averages, break-even and stop | [Grid bot](https://autotradekit.com/tools/grid-bot-calculator/), [DCA bot](https://autotradekit.com/tools/dca-bot-calculator/) |

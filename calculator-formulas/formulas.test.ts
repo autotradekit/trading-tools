@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { dcaBot, dcaStop, gridBot, gridExit, gridRecovery } from './bots.ts';
 import { conversionPair, lotSize, pipValue, quoteToUsd, swapCost } from './forex.ts';
-import { goldLot, goldPips, goldPipValue } from './gold.ts';
+import { goldLot, goldPips, goldPipValue, goldTrade } from './gold.ts';
 import { drawdownOdds, kellyRange } from './kelly.ts';
 import { type ChallengeParams, mulberry32, propDrawdown, ruinPassProb, simulateChallenge } from './prop.ts';
 import { kelly, leverageAtLiquidation, liquidationPrice, maxSafeLeverage, positionSize, stopFill, targetResult } from './risk.ts';
@@ -55,6 +55,9 @@ test('gold: exact lot steps are kept, a size below the minimum shows what it wou
   near(small.minimum!.balanceNeeded, 1_500, 1e-9);
   assert.equal(goldPips(15, 0.1), 150);
   near(goldPipValue(0.5, 100, 0.1), 5, 1e-12);
+  const sell = goldTrade({ side: 'short', entry: 4_100, exit: 4_099.7, lots: 0.1, ounces: 100 })!;
+  assert.equal(sell.move, 0.3);
+  near(sell.profit, 3, 1e-12);
 });
 
 test('liquidation price: published examples', () => {
