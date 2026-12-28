@@ -5,6 +5,7 @@ Free scripts and formulas for checking automated trading strategies. Each tool h
 | Tool | What it does |
 |---|---|
 | [read-mt5-report](read-mt5-report/) | Recalculates a MetaTrader 5 Strategy Tester report from its deals and shows the result without the best trades |
+| [mt5-test-reports](mt5-test-reports/) | Two MetaTrader 5 reports with known answers for checking programs that read them |
 | [random-backtest](random-backtest/) | Shows how much false profit common backtest errors create on random prices |
 | [profit-factor-luck](profit-factor-luck/) | Calculates how often a break-even strategy shows a good profit factor by luck |
 | [histdata-clock](histdata-clock/) | Shows what the clock of a HistData file really says and finds repeated or missing hours |
