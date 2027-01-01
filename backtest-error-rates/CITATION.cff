@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the experiment."
+title: "Backtest error rates under selection and serial dependence"
+type: software
+authors:
+  - name: "AutoTradeKit"
+repository-code: "https://github.com/autotradekit/trading-tools"
+license: MIT
